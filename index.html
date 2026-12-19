@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>سندرمِ بلندترین شب | انجمن علمی روان‌شناسی دانشگاه سلمان فارسی کازرون</title>
+  <meta name="description" content="آزمایشگاه اسرارآمیز خطاهای ذهن - بازی تعاملی شب یلدا | انجمن علمی روان‌شناسی دانشگاه سلمان فارسی کازرون" />
+  <!-- Non-blocking Persian font with instant system fallback (zero delay if CDN is slow/blocked) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" media="print" onload="this.media='all'" />
+  <style>
+    :root {
+      --bg-deep: #04130e;
+      --bg-pine: #08241c;
+      --bg-card: rgba(10, 36, 28, 0.78);
+      --bg-card-strong: rgba(8, 30, 23, 0.92);
+      --border-gold: rgba(244, 201, 122, 0.28);
+      --border-gold-strong: rgba(244, 201, 122, 0.58);
+      --gold: #f4c97a;
+      --gold-light: #fde7b8;
+      --crimson: #c81e3f;
+      --crimson-glow: #ef3b5e;
+      --emerald: #10b981;
+      --emerald-soft: #6ee7b7;
+      --text-main: #f6f3eb;
+      --text-muted: #b6c8bf;
+      --font-fa: 'Vazirmatn', 'Vazir', 'IRANSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-fa);
+      background: radial-gradient(circle at 50% 0%, #0e3529 0%, #061c15 48%, #030e0a 100%);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* Aurora subtle background glows */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .aurora::before,
+    .aurora::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      animation: auroraFloat 14s ease-in-out infinite alternate;
+    }
+    .aurora::before {
+      width: 420px;
+      height: 420px;
+      top: -120px;
+      right: -100px;
+      background: radial-gradient(circle, #186a52, transparent 70%);
+    }
+    .aurora::after {
+      width: 380px;
+      height: 380px;
+      bottom: -100px;
+      left: -80px;
+      background: radial-gradient(circle, #9c1632, transparent 70%);
+      animation-delay: -5s;
+    }
+    @keyframes auroraFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 25px) scale(1.12); }
+    }
+
+    /* Snow + Synapse Canvas */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Fairy Lights String */
+    .fairy-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 26px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 30;
+      border-top: 2px solid rgba(244, 201, 122, 0.22);
+    }
+    .bulb {
+      width: 8px;
+      height: 12px;
+      border-radius: 50% 50% 60% 60%;
+      margin-top: -1px;
+      animation: twinkle 2.6s infinite ease-in-out;
+    }
+    .bulb.gold { background: #fde68a; box-shadow: 0 2px 12px 2px rgba(253, 230, 138, 0.8); }
+    .bulb.red  { background: #fb7185; box-shadow: 0 2px 12px 2px rgba(244, 63, 94, 0.8); animation-delay: 0.7s; }
+    .bulb.mint { background: #6ee7b7; box-shadow: 0 2px 12px 2px rgba(52, 211, 153, 0.75); animation-delay: 1.4s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Top Association Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(4, 19, 14, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 14px 16px 10px;
+    }
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .uni-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .psi-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(244,201,122,0.22), rgba(200,30,63,0.24));
+      border: 1px solid var(--border-gold-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(244, 201, 122, 0.2);
+    }
+    .uni-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1.4;
+    }
+    .uni-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .header-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-light);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover {
+      background: rgba(244, 201, 122, 0.16);
+      border-color: var(--gold);
+    }
+    .icon-btn.off {
+      opacity: 0.45;
+    }
+
+    /* Main Container */
+    .app-wrap {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+
+    /* Glossy Inline iOS-style SVG Icons */
+    .ios-ic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: -0.22em;
+      width: 1.25em;
+      height: 1.25em;
+      flex-shrink: 0;
+    }
+    .ios-ic svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.35));
+    }
+
+    /* EEG Winter Progress Stepper */
+    .progress-bar-wrap {
+      display: none;
+      margin-bottom: 18px;
+      background: rgba(8, 30, 23, 0.65);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 12px 14px;
+      backdrop-filter: blur(10px);
+    }
+    .progress-bar-wrap.active {
+      display: block;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: var(--gold-light);
+    }
+    .steps-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+    .steps-row::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: rgba(244, 201, 122, 0.2);
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+    .step-orb {
+      position: relative;
+      z-index: 1;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #0a241c;
+      border: 1.5px solid rgba(244, 201, 122, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+    .step-orb.done {
+      background: linear-gradient(135deg, #0f5132, #198754);
+      border-color: var(--emerald-soft);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+    }
+    .step-orb.current {
+      background: linear-gradient(135deg, #c81e3f, #92142d);
+      border-color: var(--gold);
+      color: #fff;
+      transform: scale(1.14);
+      box-shadow: 0 0 16px rgba(244, 201, 122, 0.55);
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 24px 20px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen {
+      display: none;
+    }
+    .screen.active {
+      display: block;
+    }
+
+    /* Yalda Ribbon */
+    .yalda-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(200, 30, 63, 0.25), rgba(244, 201, 122, 0.16));
+      border: 1px solid rgba(244, 201, 122, 0.45);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-center {
+      text-align: center;
+    }
+    .hero-ornament {
+      width: 112px;
+      height: 112px;
+      margin: 6px auto 14px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-ornament svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 24px rgba(244, 201, 122, 0.35));
+      animation: gentleSwing 5s ease-in-out infinite;
+      transform-origin: top center;
+    }
+    @keyframes gentleSwing {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    h1.main-title {
+      font-size: clamp(1.75rem, 6vw, 2.35rem);
+      font-weight: 900;
+      background: linear-gradient(180deg, #fff8e7 0%, #f4c97a 55%, #d69e43 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--emerald-soft);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .lead-text {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 20px;
+    }
+
+    .feature-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(244, 201, 122, 0.2);
+      border-radius: 14px;
+      padding: 10px 6px;
+      font-size: 0.76rem;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .pill strong {
+      color: var(--gold);
+      font-size: 0.82rem;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-fa);
+      border: none;
+      border-radius: 16px;
+      padding: 14px 22px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      user-select: none;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #c81e3f 0%, #99132d 100%);
+      color: #fff;
+      border: 1px solid rgba(253, 231, 184, 0.45);
+      box-shadow: 0 10px 26px rgba(200, 30, 63, 0.42);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 12px 32px rgba(239, 59, 94, 0.58);
+      transform: translateY(-1px);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #f4c97a 0%, #c89238 100%);
+      color: #161006;
+      box-shadow: 0 8px 22px rgba(244, 201, 122, 0.3);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #0d9468 0%, #065f46 100%);
+      color: #fff;
+      border: 1px solid rgba(110, 231, 183, 0.4);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(244, 201, 122, 0.14);
+    }
+
+    /* Stage Titles */
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(244, 201, 122, 0.12);
+      border: 1px solid rgba(244, 201, 122, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .stage-title {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .stage-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Stage 1: Stroop */
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .hud-box {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(244, 201, 122, 0.22);
+      border-radius: 14px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .hud-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .hud-val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+    .stroop-stage {
+      background: rgba(3, 14, 10, 0.78);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 34px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      min-height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stroop-word {
+      font-size: clamp(2.2rem, 9vw, 3.2rem);
+      font-weight: 900;
+      transition: transform 0.12s ease;
+    }
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .color-btn {
+      font-family: var(--font-fa);
+      padding: 14px 10px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, background 0.18s ease;
+    }
+    .color-btn:active { transform: scale(0.96); }
+    .color-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.65);
+    }
+
+    /* Stage 2: Biological Clock */
+    .clock-arena {
+      position: relative;
+      background: rgba(3, 14, 10, 0.75);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 28px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      overflow: hidden;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .clock-display {
+      font-size: 2.8rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+      direction: ltr;
+    }
+    .frost-veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 42, 34, 0.92);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+      padding: 16px;
+    }
+    .frost-veil.show {
+      opacity: 1;
+    }
+    .distraction-toast {
+      background: rgba(200, 30, 63, 0.28);
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      color: #ffe4e6;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      animation: popToast 0.3s ease;
+    }
+    @keyframes popToast {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Stage 3: BART Pomegranate Bauble */
+    .bart-arena {
+      background: rgba(3, 14, 10, 0.76);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .bauble-orb {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #ff6b8b 0%, #c81e3f 48%, #6e081d 100%);
+      border: 2px solid rgba(253, 231, 184, 0.7);
+      box-shadow: 0 0 24px rgba(200, 30, 63, 0.55), inset 0 -10px 20px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #fff;
+      font-size: 1.15rem;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      margin: 14px 0;
+    }
+    .bauble-orb::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      width: 22px;
+      height: 11px;
+      background: linear-gradient(90deg, #b8832c, #fde68a, #b8832c);
+      border-radius: 4px 4px 2px 2px;
+    }
+    .bauble-orb.danger {
+      animation: shakeOrb 0.22s infinite;
+    }
+    @keyframes shakeOrb {
+      0%, 100% { translate: 0 0; }
+      25% { translate: -3px 2px; }
+      75% { translate: 3px -2px; }
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Stage 4: DRM False Memory */
+    .drm-flash-box {
+      background: rgba(3, 14, 10, 0.8);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .drm-word {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      text-shadow: 0 0 18px rgba(244, 201, 122, 0.45);
+    }
+    .drm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .word-chip {
+      font-family: var(--font-fa);
+      padding: 13px 10px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(244, 201, 122, 0.28);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .word-chip.selected {
+      background: rgba(244, 201, 122, 0.22);
+      border-color: var(--gold);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(244, 201, 122, 0.3);
+    }
+
+    /* Stage 5: Ebbinghaus + Asch */
+    .asch-banner {
+      background: linear-gradient(135deg, rgba(200, 30, 63, 0.22), rgba(244, 201, 122, 0.12));
+      border: 1px solid rgba(244, 201, 122, 0.4);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: #fde7b8;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .illusion-box {
+      background: rgba(3, 14, 10, 0.82);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 14px 10px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .illusion-box svg {
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .choice-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    /* Feedback Box */
+    .feedback-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      font-size: 0.86rem;
+      color: #e6fff5;
+      display: none;
+    }
+    .feedback-note.show {
+      display: block;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    /* Result Dossier (DSM-Yalda) */
+    .dossier-header {
+      position: relative;
+      border-bottom: 1px dashed rgba(244, 201, 122, 0.35);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+    .wax-seal {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e11d48, #881337 85%);
+      border: 2px dashed rgba(253, 230, 138, 0.72);
+      box-shadow: 0 6px 18px rgba(136, 19, 55, 0.65);
+      color: #fde68a;
+      font-size: 0.65rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.25;
+      transform: rotate(-8deg);
+      float: left;
+      margin-right: 10px;
+    }
+    .diag-code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      direction: ltr;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(244, 201, 122, 0.12);
+      border: 1px solid rgba(244, 201, 122, 0.35);
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .diag-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .diag-summary {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .clinical-box {
+      background: rgba(3, 14, 10, 0.6);
+      border: 1px solid rgba(244, 201, 122, 0.24);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .clinical-box h3 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .symptom-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.85rem;
+      color: var(--text-main);
+    }
+    .symptom-list li {
+      position: relative;
+      padding-right: 16px;
+    }
+    .symptom-list li::before {
+      content: "✦";
+      position: absolute;
+      right: 0;
+      color: var(--gold);
+      font-size: 0.72rem;
+      top: 2px;
+    }
+
+    .rx-box {
+      background: linear-gradient(135deg, rgba(200, 30, 63, 0.16), rgba(10, 38, 29, 0.75));
+      border: 1px solid rgba(244, 201, 122, 0.42);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .rx-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .roast-box {
+      background: rgba(244, 201, 122, 0.1);
+      border: 1px dashed rgba(244, 201, 122, 0.5);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.86rem;
+      color: #fff6e0;
+      display: none;
+    }
+    .roast-box.show { display: block; animation: fadeSlideIn 0.25s ease; }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .metric-row {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(244, 201, 122, 0.16);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+    }
+    .metric-note {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .yalda-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(244, 201, 122, 0.22);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .yalda-footer strong {
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(8, 32, 24, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 99;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 18px 14px; border-radius: 20px; }
+      .feature-pills { grid-template-columns: 1fr; }
+      .choice-3 { grid-template-columns: 1fr; }
+      .uni-title { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora"></div>
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Twinkling Christmas Lights -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span class="bulb gold"></span><span class="bulb red"></span><span class="bulb mint"></span>
+    <span class="bulb gold"></span><span class="bulb red"></span><span class="bulb mint"></span>
+    <span class="bulb gold"></span><span class="bulb red"></span><span class="bulb mint"></span>
+    <span class="bulb gold"></span><span class="bulb red"></span><span class="bulb mint"></span>
+  </div>
+
+  <!-- Fixed Association Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="uni-brand">
+        <div class="psi-emblem" title="روان‌شناسی">Ψ</div>
+        <div>
+          <div class="uni-title">انجمن علمی روان‌شناسی دانشگاه سلمان فارسی کازرون</div>
+          <div class="uni-sub">آزمایشگاه شناختی ویژه شب یلدا ۱۴۰۵</div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button class="icon-btn" id="btnSound" title="قطع و وصل صدا" aria-label="صدا">🔊</button>
+        <button class="icon-btn" id="btnSnow" title="توقف و ادامه برف" aria-label="برف">❄️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-wrap">
+    <!-- Progress Bar -->
+    <div class="progress-bar-wrap" id="progressWrap">
+      <div class="progress-top">
+        <span id="progressLabel">ایستگاه ۱ از ۵</span>
+        <span style="color: var(--emerald-soft);">EEG شناختی فعال ●</span>
+      </div>
+      <div class="steps-row" id="stepsRow">
+        <div class="step-orb" data-step="1">۱</div>
+        <div class="step-orb" data-step="2">۲</div>
+        <div class="step-orb" data-step="3">۳</div>
+        <div class="step-orb" data-step="4">۴</div>
+        <div class="step-orb" data-step="5">۵</div>
+      </div>
+    </div>
+
+    <!-- SCREEN 0: WELCOME -->
+    <section class="screen active" id="screenWelcome">
+      <div class="card hero-center">
+        <div class="yalda-ribbon">
+          <span class="ios-ic" data-ic="pomegranate"></span>
+          <span>یلداتون مبارک! گرمای جمع و روشنیِ ذهن همراهتان</span>
+          <span class="ios-ic" data-ic="snowflake"></span>
+        </div>
+
+        <div class="hero-ornament" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none">
+            <rect x="50" y="6" width="20" height="12" rx="4" fill="url(#capGrad)"/>
+            <circle cx="60" cy="4" r="4" stroke="#F4C97A" stroke-width="2.2"/>
+            <circle cx="60" cy="68" r="46" fill="url(#orbBg)" stroke="url(#goldRing)" stroke-width="2.5"/>
+            <!-- Glowing Brain Curves -->
+            <path d="M44 56C38 56 35 63 39 69C35 74 40 82 48 81C52 86 60 85 60 79V52C56 46 46 48 44 56Z" stroke="#FDE7B8" stroke-width="2.2" fill="rgba(244,201,122,0.14)"/>
+            <path d="M76 56C82 56 85 63 81 69C85 74 80 82 72 81C68 86 60 85 60 79V52C64 46 74 48 76 56Z" stroke="#FDE7B8" stroke-width="2.2" fill="rgba(244,201,122,0.14)"/>
+            <!-- Synapses -->
+            <circle cx="48" cy="62" r="2.6" fill="#FDE68A"/>
+            <circle cx="72" cy="62" r="2.6" fill="#FDE68A"/>
+            <circle cx="52" cy="74" r="2.3" fill="#FB7185"/>
+            <circle cx="69" cy="73" r="2.3" fill="#6EE7B7"/>
+            <text x="60" y="72" text-anchor="middle" fill="#F4C97A" font-size="18" font-weight="900">Ψ</text>
+            <defs>
+              <linearGradient id="capGrad" x1="50" y1="6" x2="70" y2="18" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#B8832C"/><stop offset="0.5" stop-color="#FDE68A"/><stop offset="1" stop-color="#9E6E20"/>
+              </linearGradient>
+              <radialGradient id="orbBg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(46 48) rotate(52) scale(72)">
+                <stop stop-color="#195944" stop-opacity="0.9"/><stop offset="0.65" stop-color="#0B2E22" stop-opacity="0.95"/><stop offset="1" stop-color="#4A0918" stop-opacity="0.95"/>
+              </radialGradient>
+              <linearGradient id="goldRing" x1="18" y1="22" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FDE68A"/><stop offset="0.5" stop-color="#D69E43"/><stop offset="1" stop-color="#FB7185"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <h1 class="main-title">سندرمِ بلندترین شب</h1>
+        <div class="subtitle">آزمایشگاهِ اسرارآمیز خطاهای ذهن | نسخه ویژه یلدا</div>
+        <p class="lead-text">
+          مغزت چقدر در شب یلدا قابل اعتماده؟ در ۵ مینی‌آزمایش کوتاه و واقعی از روان‌شناسی شناختی مچِ خطاهای ذهنت رو می‌گیریم و پرونده بالینی طنز <strong>DSM-Yalda</strong> مخصوص خودت رو صادر می‌کنیم!
+        </p>
+
+        <div class="feature-pills">
+          <div class="pill">
+            <span class="ios-ic" data-ic="brain"></span>
+            <strong>۵ آزمایش واقعی</strong>
+            <span>استروپ، BART، DRM...</span>
+          </div>
+          <div class="pill">
+            <span class="ios-ic" data-ic="timer"></span>
+            <strong>کمتر از ۲ دقیقه</strong>
+            <span>سریع، تعاملی و فان</span>
+          </div>
+          <div class="pill">
+            <span class="ios-ic" data-ic="file"></span>
+            <strong>کارت تشخیص PNG</strong>
+            <span>آماده برای استوری</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btnStartLab">
+          <span>ورود به آزمایشگاه ذهن</span>
+          <span class="ios-ic" data-ic="sparkle"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 1: STROOP -->
+    <section class="screen" id="screen1">
+      <div class="card">
+        <div class="stage-badge"><span class="ios-ic" data-ic="brain"></span> ایستگاه ۱ — اثر استروپ (Stroop)</div>
+        <h2 class="stage-title">تله‌ی رنگ و کلمه</h2>
+        <p class="stage-desc">
+          کلمه رو نخون! فقط روی دکمه‌ی <strong>رنگِ واقعیِ خودِ نوشته</strong> کلیک کن. ۱۲ ثانیه وقت داری!
+        </p>
+
+        <div class="hud-row">
+          <div class="hud-box">
+            <div class="hud-label">زمان باقی‌مانده</div>
+            <div class="hud-val" id="stroopTimer">12.0</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">پاسخ درست</div>
+            <div class="hud-val" id="stroopCorrect">۰</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">سوتی مغز</div>
+            <div class="hud-val" id="stroopWrong" style="color:#fb7185;">۰</div>
+          </div>
+        </div>
+
+        <div class="stroop-stage" id="stroopStage">
+          <button class="btn btn-gold" id="btnStartStroop">شروع تایمر ۱۲ ثانیه‌ای</button>
+        </div>
+
+        <div class="color-grid" id="stroopBtns" style="display:none;">
+          <button class="color-btn" data-color="red"><span class="color-dot" style="background:#ef4444;"></span>قرمز اناری</button>
+          <button class="color-btn" data-color="green"><span class="color-dot" style="background:#22c55e;"></span>سبز کاج</button>
+          <button class="color-btn" data-color="gold"><span class="color-dot" style="background:#facc15;"></span>طلایی</button>
+          <button class="color-btn" data-color="blue"><span class="color-dot" style="background:#38bdf8;"></span>آبی یخی</button>
+        </div>
+
+        <div class="feedback-note" id="fb1"></div>
+        <button class="btn btn-primary" id="next1" style="display:none; margin-top:14px;">رفتن به ایستگاه ۲ ←</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: BIOLOGICAL CLOCK -->
+    <section class="screen" id="screen2">
+      <div class="card">
+        <div class="stage-badge"><span class="ios-ic" data-ic="timer"></span> ایستگاه ۲ — ادراک زمان</div>
+        <h2 class="stage-title">ساعت بیولوژیک در بوران</h2>
+        <p class="stage-desc">
+          دکمه شروع رو بزن؛ بعد از یک ثانیه صفحه یخ می‌زنه و پیام‌های حواس‌پرت‌کن میاد. هر وقت حس کردی دقیقاً <strong>۵.۰۰ ثانیه</strong> گذشته، دکمه توقف رو بزن!
+        </p>
+
+        <div class="clock-arena">
+          <div class="clock-display" id="clockDisplay">0.00 s</div>
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">هدف دقیق: 5.00 ثانیه</div>
+          <div class="frost-veil" id="frostVeil">
+            <span class="ios-ic" data-ic="snowflake" style="width:2.2rem;height:2.2rem;"></span>
+            <div style="font-weight:800; color:#e0f2fe;">تایمر زیر برف پنهان شد... بشمار!</div>
+            <div id="distractionSlot"></div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btnClockAction">شروع شمارش ۵ ثانیه‌ای</button>
+        <div class="feedback-note" id="fb2"></div>
+        <button class="btn btn-primary" id="next2" style="display:none; margin-top:14px;">رفتن به ایستگاه ۳ ←</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: BART RISK -->
+    <section class="screen" id="screen3">
+      <div class="card">
+        <div class="stage-badge"><span class="ios-ic" data-ic="pomegranate"></span> ایستگاه ۳ — آزمون ریسک BART</div>
+        <h2 class="stage-title">قمارِ گویِ اناری</h2>
+        <p class="stage-desc">
+          ۳ دست فرصت داری گوی اناری رو باد کنی و امتیاز بگیری (+۱۵ امتیاز هر پمپ). اما اگه طمع کنی و بترکه، امتیاز همون دست می‌پره! هر وقت خواستی «ذخیره امتیاز» رو بزن.
+        </p>
+
+        <div class="hud-row">
+          <div class="hud-box">
+            <div class="hud-label">دستِ فعلی</div>
+            <div class="hud-val" id="bartRound">۱ از ۳</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">امتیاز این دست</div>
+            <div class="hud-val" id="bartPot" style="color:#6ee7b7;">۰</div>
+          </div>
+          <div class="hud-box">
+            <div class="hud-label">امتیاز ذخیره‌شده</div>
+            <div class="hud-val" id="bartBank">۰</div>
+          </div>
+        </div>
+
+        <div class="bart-arena" id="bartArena">
+          <div class="bauble-orb" id="baubleOrb">۰</div>
+          <div id="bartMsg" style="font-size:0.84rem; color:var(--text-muted);">آماده برای پمپ کردن!</div>
+        </div>
+
+        <div class="btn-row" id="bartControls">
+          <button class="btn btn-primary" id="btnPump">پمپ کن! (+۱۵)</button>
+          <button class="btn btn-emerald" id="btnBank" disabled>ذخیره امتیاز</button>
+        </div>
+
+        <div class="feedback-note" id="fb3"></div>
+        <button class="btn btn-primary" id="next3" style="display:none; margin-top:14px;">رفتن به ایستگاه ۴ ←</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: DRM FALSE MEMORY -->
+    <section class="screen" id="screen4">
+      <div class="card">
+        <div class="stage-badge"><span class="ios-ic" data-ic="brain"></span> ایستگاه ۴ — حافظه کاذب (DRM)</div>
+        <h2 class="stage-title">دستبرد به حافظه</h2>
+        <p class="stage-desc" id="drmDesc">
+          ۱۰ کلمه یکی‌یکی سریع نمایش داده می‌شن. خوب بهشون دقت کن تا بعدش بگی کدوم‌ها توی لیست بودن!
+        </p>
+
+        <div class="drm-flash-box" id="drmFlashBox">
+          <button class="btn btn-gold" id="btnStartDrm">نمایش ۱۰ کلمه</button>
+        </div>
+
+        <div id="drmQuizWrap" style="display:none;">
+          <div class="drm-grid" id="drmGrid"></div>
+          <button class="btn btn-primary" id="btnSubmitDrm">ثبت کلمات انتخابی</button>
+        </div>
+
+        <div class="feedback-note" id="fb4"></div>
+        <button class="btn btn-primary" id="next4" style="display:none; margin-top:14px;">رفتن به ایستگاه آخر ←</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: EBBINGHAUS + ASCH -->
+    <section class="screen" id="screen5">
+      <div class="card">
+        <div class="stage-badge"><span class="ios-ic" data-ic="eye"></span> ایستگاه ۵ — خطای ابینگهاوس + فشار جمع</div>
+        <h2 class="stage-title">چشمِ تو یا نظرِ بقیه؟</h2>
+        <div class="asch-banner">
+          <span class="ios-ic" data-ic="sparkle"></span>
+          <span>گزارش آزمایشگاه: <strong>۹۲٪ شرکت‌کنندگان قبلی</strong> گفتند گویِ طلاییِ <strong>سمت چپ</strong> بزرگ‌تر است!</span>
+        </div>
+
+        <div class="illusion-box">
+          <svg viewBox="0 0 440 210" id="ebbinghausSvg">
+            <!-- Right group (surrounded by large baubles -> looks smaller) -->
+            <g id="rightGroup">
+              <circle cx="330" cy="46" r="24" fill="rgba(16,185,129,0.22)" stroke="#6ee7b7" stroke-width="1.5"/>
+              <circle cx="386" cy="78" r="24" fill="rgba(16,185,129,0.22)" stroke="#6ee7b7" stroke-width="1.5"/>
+              <circle cx="386" cy="138" r="24" fill="rgba(16,185,129,0.22)" stroke="#6ee7b7" stroke-width="1.5"/>
+              <circle cx="330" cy="170" r="24" fill="rgba(16,185,129,0.22)" stroke="#6ee7b7" stroke-width="1.5"/>
+              <circle cx="274" cy="138" r="24" fill="rgba(16,185,129,0.22)" stroke="#6ee7b7" stroke-width="1.5"/>
+              <circle cx="274" cy="78" r="24" fill="rgba(16,185,129,0.22)" stroke="#6ee7b7" stroke-width="1.5"/>
+              <circle cx="330" cy="108" r="20" fill="url(#centerGold)" stroke="#fff" stroke-width="1.5"/>
+              <text x="330" y="203" text-anchor="middle" fill="#b6c8bf" font-size="12">گوی راست</text>
+            </g>
+            <!-- Left group (surrounded by tiny baubles -> looks larger) -->
+            <g id="leftGroup">
+              <circle cx="110" cy="73" r="8" fill="rgba(251,113,133,0.32)" stroke="#fb7185" stroke-width="1.2"/>
+              <circle cx="141" cy="90" r="8" fill="rgba(251,113,133,0.32)" stroke="#fb7185" stroke-width="1.2"/>
+              <circle cx="141" cy="126" r="8" fill="rgba(251,113,133,0.32)" stroke="#fb7185" stroke-width="1.2"/>
+              <circle cx="110" cy="143" r="8" fill="rgba(251,113,133,0.32)" stroke="#fb7185" stroke-width="1.2"/>
+              <circle cx="79" cy="126" r="8" fill="rgba(251,113,133,0.32)" stroke="#fb7185" stroke-width="1.2"/>
+              <circle cx="79" cy="90" r="8" fill="rgba(251,113,133,0.32)" stroke="#fb7185" stroke-width="1.2"/>
+              <circle cx="110" cy="108" r="20" fill="url(#centerGold)" stroke="#fff" stroke-width="1.5"/>
+              <text x="110" y="203" text-anchor="middle" fill="#b6c8bf" font-size="12">گوی چپ</text>
+            </g>
+            <!-- Laser Caliper Reveal (hidden initially) -->
+            <g id="laserCaliper" opacity="0" style="transition: opacity 0.6s ease;">
+              <line x1="70" y1="88" x2="370" y2="88" stroke="#fde047" stroke-width="1.8" stroke-dasharray="6 4"/>
+              <line x1="70" y1="128" x2="370" y2="128" stroke="#fde047" stroke-width="1.8" stroke-dasharray="6 4"/>
+              <rect x="166" y="96" width="108" height="24" rx="12" fill="#061c15" stroke="#fde047" stroke-width="1.4"/>
+              <text x="220" y="112" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">۱۰۰٪ هم‌اندازه!</text>
+            </g>
+            <defs>
+              <radialGradient id="centerGold" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fff3c4"/>
+                <stop offset="55%" stop-color="#f4c97a"/>
+                <stop offset="100%" stop-color="#b87c1e"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <p class="stage-desc" style="text-align:center; margin-bottom:12px;">به نظرت کدوم دایره طلاییِ وسط بزرگ‌تره؟</p>
+        <div class="choice-3" id="ebbinghausBtns">
+          <button class="btn btn-ghost" data-ans="right">گوی راست</button>
+          <button class="btn btn-ghost" data-ans="equal">دقیقاً برابرند</button>
+          <button class="btn btn-ghost" data-ans="left">گوی چپ</button>
+        </div>
+
+        <div class="feedback-note" id="fb5"></div>
+        <button class="btn btn-gold" id="btnShowResult" style="display:none; width:100%; margin-top:14px;">صدور پرونده بالینی DSM-Yalda 📋</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: RESULT DOSSIER -->
+    <section class="screen" id="screenResult">
+      <div class="card">
+        <div class="dossier-header">
+          <div class="wax-seal">DSM<br>YALDA<br>۱۴۰۵</div>
+          <div class="diag-code" id="resCode">DSM-Y-000</div>
+          <h2 class="diag-title" id="resTitle">در حال تحلیل...</h2>
+          <p class="diag-summary" id="resSummary"></p>
+        </div>
+
+        <div class="clinical-box">
+          <h3><span class="ios-ic" data-ic="file"></span> علائم بالینی مشاهده‌شده</h3>
+          <ul class="symptom-list" id="resSymptoms"></ul>
+        </div>
+
+        <div class="clinical-box">
+          <h3><span class="ios-ic" data-ic="party"></span> نقش واقعی شما در مهمانی شب یلدا</h3>
+          <p id="resPartyRole" style="font-size:0.88rem; color:#fff;"></p>
+        </div>
+
+        <div class="rx-box">
+          <div class="rx-head">
+            <span>نسخه تجویزی کلینیک یلدا</span>
+            <span style="direction:ltr; font-family:monospace;">Rx #1405</span>
+          </div>
+          <p id="resRx" style="font-size:0.86rem; color:#fde7b8;"></p>
+        </div>
+
+        <button class="btn btn-ghost" id="btnExtraRoast" style="width:100%;">
+          <span class="ios-ic" data-ic="dice"></span>
+          <span>تیکه اضافه از دکتر یلدا!</span>
+        </button>
+        <div class="roast-box" id="roastBox"></div>
+
+        <h3 style="font-size:0.9rem; color:var(--gold); margin:16px 0 10px;">گزارش علمی ۵ ایستگاه شما</h3>
+        <div class="metrics-grid" id="metricsGrid"></div>
+
+        <div class="action-stack">
+          <button class="btn btn-gold" id="btnDownloadPng">دانلود کارت تشخیص (عکس استوری PNG) 📸</button>
+          <button class="btn btn-emerald" id="btnCopyText">کپی متن نتیجه برای استوری و کانال 📋</button>
+          <button class="btn btn-ghost" id="btnRestart">انجام مجدد آزمایش ↻</button>
+        </div>
+
+        <div class="yalda-footer">
+          <strong>🍉 یلداتون مبارک و دلتون همیشه روشن ❄️</strong>
+          <span>Ψ انجمن علمی روان‌شناسی دانشگاه سلمان فارسی کازرون</span>
+          <div style="font-size:0.72rem; margin-top:6px; opacity:0.75;">
+            (این پرونده صرفاً جهت سرگرمی و آشنایی با پدیده‌های روان‌شناسی شناختی طراحی شده و تشخیص بالینی واقعی نیست.)
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ===== 1. GLOSSY INLINE IOS-STYLE SVG ICONS (ZERO NETWORK DEPENDENCY) ===== */
+    const ICONS = {
+      pomegranate: '<svg viewBox="0 0 36 36"><defs><radialGradient id="pg" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ff6b8b"/><stop offset="55%" stop-color="#d91b42"/><stop offset="100%" stop-color="#7c0a21"/></radialGradient></defs><path d="M14 6l2 3 2-4 2 4 2-3 1 5H13z" fill="#b91c3c"/><circle cx="18" cy="21" r="12" fill="url(#pg)"/><ellipse cx="14" cy="16" rx="3" ry="1.8" transform="rotate(-25 14 16)" fill="rgba(255,255,255,0.45)"/></svg>',
+      snowflake: '<svg viewBox="0 0 36 36"><g stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="4" x2="18" y2="32"/><line x1="6" y1="11" x2="30" y2="25"/><line x1="30" y1="11" x2="6" y2="25"/><polyline points="14,7 18,11 22,7" fill="none"/><polyline points="14,29 18,25 22,29" fill="none"/></g><circle cx="18" cy="18" r="3" fill="#e0f2fe"/></svg>',
+      brain: '<svg viewBox="0 0 36 36"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbcfe8"/><stop offset="100%" stop-color="#f472b6"/></linearGradient></defs><path d="M17 8c-4 0-7 2.5-7 6-2.5 1-3.5 4-2 6.5-1 3 1.5 6.5 5 6.5 1 2 4 2 4-1V8z" fill="url(#bg1)" stroke="#be185d" stroke-width="1.2"/><path d="M19 8c4 0 7 2.5 7 6 2.5 1 3.5 4 2 6.5 1 3-1.5 6.5-5 6.5-1 2-4 2-4-1V8z" fill="url(#bg1)" stroke="#be185d" stroke-width="1.2"/></svg>',
+      timer: '<svg viewBox="0 0 36 36"><rect x="14" y="4" width="8" height="3" rx="1.5" fill="#fde68a"/><circle cx="18" cy="20" r="12" fill="#e2e8f0" stroke="#f4c97a" stroke-width="2.4"/><line x1="18" y1="20" x2="18" y2="12" stroke="#c81e3f" stroke-width="2.4" stroke-linecap="round"/><line x1="18" y1="20" x2="24" y2="20" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="20" r="2" fill="#c81e3f"/></svg>',
+      file: '<svg viewBox="0 0 36 36"><rect x="7" y="6" width="22" height="26" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><rect x="13" y="3" width="10" height="5" rx="2" fill="#b45309"/><line x1="11" y1="15" x2="25" y2="15" stroke="#92400e" stroke-width="2" stroke-linecap="round"/><line x1="11" y1="21" x2="25" y2="21" stroke="#92400e" stroke-width="2" stroke-linecap="round"/><line x1="11" y1="27" x2="19" y2="27" stroke="#c81e3f" stroke-width="2" stroke-linecap="round"/></svg>',
+      sparkle: '<svg viewBox="0 0 36 36"><path d="M18 3l3.6 10.4L32 17l-10.4 3.6L18 31l-3.6-10.4L4 17l10.4-3.6z" fill="#fde047"/></svg>',
+      eye: '<svg viewBox="0 0 36 36"><path d="M3 18s5.5-9 15-9 15 9 15 9-5.5 9-15 9-15-9-15-9z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/><circle cx="18" cy="18" r="5.5" fill="#10b981"/><circle cx="18" cy="18" r="2.6" fill="#0f172a"/><circle cx="16" cy="16" r="1.2" fill="#fff"/></svg>',
+      party: '<svg viewBox="0 0 36 36"><polygon points="6,30 16,10 26,20" fill="#f4c97a" stroke="#b45309" stroke-width="1.4"/><circle cx="24" cy="9" r="2.5" fill="#fb7185"/><circle cx="29" cy="15" r="2" fill="#34d399"/><circle cx="19" cy="6" r="2" fill="#38bdf8"/></svg>',
+      dice: '<svg viewBox="0 0 36 36"><rect x="5" y="5" width="26" height="26" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/><circle cx="12" cy="12" r="2.3" fill="#c81e3f"/><circle cx="24" cy="12" r="2.3" fill="#0f172a"/><circle cx="18" cy="18" r="2.3" fill="#c81e3f"/><circle cx="12" cy="24" r="2.3" fill="#0f172a"/><circle cx="24" cy="24" r="2.3" fill="#c81e3f"/></svg>'
+    };
+    document.querySelectorAll('.ios-ic[data-ic]').forEach(el => {
+      const k = el.getAttribute('data-ic');
+      if (ICONS[k]) el.innerHTML = ICONS[k];
+    });
+
+    /* ===== 2. AUDIO ENGINE (WEB AUDIO API) ===== */
+    let soundEnabled = true;
+    let audioCtx = null;
+    function getAudio() {
+      if (!soundEnabled) return null;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (e) { return null; }
+    }
+    function playTone(freq, dur, type = 'sine', vol = 0.08) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(vol, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur);
+    }
+    const SFX = {
+      click: () => playTone(520, 0.08, 'triangle', 0.06),
+      ok: () => { playTone(587, 0.1, 'sine', 0.07); setTimeout(() => playTone(880, 0.14, 'sine', 0.07), 70); },
+      err: () => { playTone(210, 0.16, 'sawtooth', 0.06); setTimeout(() => playTone(165, 0.18, 'sawtooth', 0.06), 90); },
+      pump: (p) => playTone(280 + p * 42, 0.09, 'sine', 0.07),
+      boom: () => { playTone(110, 0.35, 'sawtooth', 0.12); playTone(75, 0.4, 'square', 0.08); },
+      win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 'triangle', 0.07), i * 95))
+    };
+
+    /* ===== 3. SNOW + SYNAPSE CANVAS ===== */
+    const canvas = document.getElementById('bgCanvas');
+    const ctx2d = canvas.getContext('2d');
+    let snowEnabled = true;
+    let particles = [];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(48, Math.floor(window.innerWidth / 22));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 1.1,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: Math.random() * 0.65 + 0.25,
+        gold: Math.random() < 0.28
+      }));
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function animateBg() {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      if (snowEnabled) {
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y > canvas.height + 10) { p.y = -10; p.x = Math.random() * canvas.width; }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+
+          ctx2d.beginPath();
+          ctx2d.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx2d.fillStyle = p.gold ? 'rgba(244,201,122,0.72)' : 'rgba(226,245,240,0.58)';
+          ctx2d.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const d = Math.hypot(p.x - q.x, p.y - q.y);
+            if (d < 92) {
+              ctx2d.beginPath();
+              ctx2d.moveTo(p.x, p.y);
+              ctx2d.lineTo(q.x, q.y);
+              ctx2d.strokeStyle = `rgba(244, 201, 122, ${(1 - d / 92) * 0.16})`;
+              ctx2d.lineWidth = 0.8;
+              ctx2d.stroke();
+            }
+          }
+        }
+      }
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    /* ===== 4. HEADER TOGGLES & TOAST ===== */
+    const btnSound = document.getElementById('btnSound');
+    const btnSnow = document.getElementById('btnSnow');
+    btnSound.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      btnSound.textContent = soundEnabled ? '🔊' : '🔇';
+      btnSound.classList.toggle('off', !soundEnabled);
+    });
+    btnSnow.addEventListener('click', () => {
+      snowEnabled = !snowEnabled;
+      btnSnow.classList.toggle('off', !snowEnabled);
+    });
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    /* ===== 5. GAME STATE & NAVIGATION ===== */
+    const state = {
+      stroopCorrect: 0,
+      stroopWrong: 0,
+      clockElapsed: 0,
+      clockError: 0,
+      bartScore: 0,
+      bartBursts: 0,
+      bartTotalPumps: 0,
+      drmFalseLures: [],
+      drmCorrectHits: 0,
+      ebbinghausAns: '',
+      diagnosis: null
+    };
+
+    const activeTimers = [];
+    function clearAllTimers() {
+      while (activeTimers.length) {
+        const t = activeTimers.pop();
+        clearInterval(t);
+        clearTimeout(t);
+      }
+    }
+
+    function toFaNum(n) {
+      return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function goScreen(id, stepNum) {
+      clearAllTimers();
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const prog = document.getElementById('progressWrap');
+      if (stepNum >= 1 && stepNum <= 5) {
+        prog.classList.add('active');
+        document.getElementById('progressLabel').textContent = `ایستگاه ${toFaNum(stepNum)} از ۵`;
+        document.querySelectorAll('.step-orb').forEach(orb => {
+          const s = Number(orb.dataset.step);
+          orb.classList.remove('done', 'current');
+          if (s < stepNum) orb.classList.add('done');
+          else if (s === stepNum) orb.classList.add('current');
+        });
+      } else {
+        prog.classList.remove('active');
+      }
+    }
+
+    document.getElementById('btnStartLab').addEventListener('click', () => {
+      SFX.ok();
+      initStage1();
+      goScreen('screen1', 1);
+    });
+
+    /* ===== STAGE 1: STROOP ===== */
+    const STROOP_COLORS = [
+      { id: 'red', label: 'قرمز', hex: '#ef4444' },
+      { id: 'green', label: 'سبز', hex: '#22c55e' },
+      { id: 'gold', label: 'طلایی', hex: '#facc15' },
+      { id: 'blue', label: 'آبی', hex: '#38bdf8' }
+    ];
+    let stroopCurrentColor = '';
+    let stroopActive = false;
+
+    function initStage1() {
+      state.stroopCorrect = 0;
+      state.stroopWrong = 0;
+      stroopActive = false;
+      document.getElementById('stroopTimer').textContent = '12.0';
+      document.getElementById('stroopCorrect').textContent = '۰';
+      document.getElementById('stroopWrong').textContent = '۰';
+      document.getElementById('stroopBtns').style.display = 'none';
+      document.getElementById('fb1').classList.remove('show');
+      document.getElementById('next1').style.display = 'none';
+      document.getElementById('stroopStage').innerHTML = '<button class="btn btn-gold" id="btnStartStroop">شروع تایمر ۱۲ ثانیه‌ای</button>';
+      document.getElementById('btnStartStroop').addEventListener('click', startStroop);
+    }
+
+    function nextStroopWord() {
+      const wordObj = STROOP_COLORS[Math.floor(Math.random() * STROOP_COLORS.length)];
+      let colorObj = STROOP_COLORS[Math.floor(Math.random() * STROOP_COLORS.length)];
+      if (Math.random() < 0.8) {
+        while (colorObj.id === wordObj.id) {
+          colorObj = STROOP_COLORS[Math.floor(Math.random() * STROOP_COLORS.length)];
+        }
+      }
+      stroopCurrentColor = colorObj.id;
+      document.getElementById('stroopStage').innerHTML =
+        `<div class="stroop-word" style="color:${colorObj.hex};">${wordObj.label}</div>`;
+    }
+
+    function startStroop() {
+      SFX.click();
+      stroopActive = true;
+      document.getElementById('stroopBtns').style.display = 'grid';
+      nextStroopWord();
+      let left = 120;
+      const iv = setInterval(() => {
+        left--;
+        document.getElementById('stroopTimer').textContent = (left / 10).toFixed(1);
+        if (left <= 0) {
+          clearInterval(iv);
+          stroopActive = false;
+          document.getElementById('stroopBtns').style.display = 'none';
+          document.getElementById('stroopStage').innerHTML =
+            `<div style="font-weight:800; color:var(--gold-light); font-size:1.1rem;">زمان تمام شد! امتیاز: ${toFaNum(state.stroopCorrect)} درست و ${toFaNum(state.stroopWrong)} خطا</div>`;
+          const fb = document.getElementById('fb1');
+          fb.innerHTML = state.stroopWrong >= 3
+            ? '<strong>تفسیر سریع:</strong> مغزت خیلی خودکار روی خوندن کلمه قفل کرد! این دقیقاً همون «تداخل شناختی استروپ» هست.'
+            : '<strong>تفسیر سریع:</strong> کنترل مهاری (Inhibitory Control) خوبی داشتی و تونستی در برابر خوندن خودکار کلمه مقاومت کنی!';
+          fb.classList.add('show');
+          document.getElementById('next1').style.display = 'inline-flex';
+          SFX.ok();
+        }
+      }, 100);
+      activeTimers.push(iv);
+    }
+
+    document.querySelectorAll('#stroopBtns .color-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!stroopActive) return;
+        if (btn.dataset.color === stroopCurrentColor) {
+          state.stroopCorrect++;
+          document.getElementById('stroopCorrect').textContent = toFaNum(state.stroopCorrect);
+          SFX.ok();
+        } else {
+          state.stroopWrong++;
+          document.getElementById('stroopWrong').textContent = toFaNum(state.stroopWrong);
+          SFX.err();
+        }
+        nextStroopWord();
+      });
+    });
+
+    document.getElementById('next1').addEventListener('click', () => {
+      SFX.click();
+      initStage2();
+      goScreen('screen2', 2);
+    });
+
+    /* ===== STAGE 2: BIOLOGICAL CLOCK ===== */
+    let clockRunning = false;
+    let clockStartTs = 0;
+    const DISTRACTIONS = [
+      '🍉 مامان گفت هندونه سفید دراومد!',
+      '📱 یه پیام ناشناس برات اومد...',
+      '🕯️ الان ثانیه ۳ هست یا ۴؟!',
+      '❄️ حواست پرت نشه، داری می‌شماری!'
+    ];
+
+    function initStage2() {
+      clockRunning = false;
+      document.getElementById('clockDisplay').textContent = '0.00 s';
+      document.getElementById('frostVeil').classList.remove('show');
+      document.getElementById('distractionSlot').innerHTML = '';
+      const btn = document.getElementById('btnClockAction');
+      btn.style.display = 'inline-flex';
+      btn.textContent = 'شروع شمارش ۵ ثانیه‌ای';
+      btn.className = 'btn btn-primary';
+      document.getElementById('fb2').classList.remove('show');
+      document.getElementById('next2').style.display = 'none';
+    }
+
+    document.getElementById('btnClockAction').addEventListener('click', () => {
+      const btn = document.getElementById('btnClockAction');
+      if (!clockRunning) {
+        SFX.click();
+        clockRunning = true;
+        clockStartTs = performance.now();
+        btn.textContent = 'توقف! الان دقیقاً ۵ ثانیه شد ✋';
+        btn.className = 'btn btn-gold';
+        btn.style.width = '100%';
+
+        const iv = setInterval(() => {
+          const sec = (performance.now() - clockStartTs) / 1000;
+          document.getElementById('clockDisplay').textContent = sec.toFixed(2) + ' s';
+        }, 40);
+        activeTimers.push(iv);
+
+        activeTimers.push(setTimeout(() => {
+          if (clockRunning) document.getElementById('frostVeil').classList.add('show');
+        }, 1150));
+
+        let dIdx = 0;
+        activeTimers.push(setTimeout(() => {
+          const div = setInterval(() => {
+            if (!clockRunning) return;
+            document.getElementById('distractionSlot').innerHTML =
+              `<div class="distraction-toast">${DISTRACTIONS[dIdx % DISTRACTIONS.length]}</div>`;
+            dIdx++;
+          }, 1250);
+          activeTimers.push(div);
+        }, 1500));
+      } else {
+        clockRunning = false;
+        clearAllTimers();
+        const elapsed = (performance.now() - clockStartTs) / 1000;
+        state.clockElapsed = Number(elapsed.toFixed(2));
+        state.clockError = Number((elapsed - 5.0).toFixed(2));
+        document.getElementById('frostVeil').classList.remove('show');
+        document.getElementById('clockDisplay').textContent = elapsed.toFixed(2) + ' s';
+        btn.style.display = 'none';
+
+        const absErr = Math.abs(state.clockError);
+        let msg = '';
+        if (absErr <= 0.4) {
+          msg = `فوق‌العاده! فقط ${toFaNum(absErr.toFixed(2))} ثانیه خطا داشتی — ساعت درونی‌ات تقریباً اتمیه!`;
+        } else if (state.clockError < 0) {
+          msg = `زودتر زدی (${toFaNum(elapsed.toFixed(2))} ثانیه)! تحت فشار و حواس‌پرتی، مغزت زمان رو کندتر حس کرد و عجله کردی.`;
+        } else {
+          msg = `دیرتر زدی (${toFaNum(elapsed.toFixed(2))} ثانیه)! پیام‌های حواس‌پرت‌کن «دروازه توجه» رو پر کردند و زمان از دستت دررفت.`;
+        }
+        const fb = document.getElementById('fb2');
+        fb.innerHTML = `<strong>نتیجه ساعت درونی:</strong> ${msg}`;
+        fb.classList.add('show');
+        document.getElementById('next2').style.display = 'inline-flex';
+        SFX.ok();
+      }
+    });
+
+    document.getElementById('next2').addEventListener('click', () => {
+      SFX.click();
+      initStage3();
+      goScreen('screen3', 3);
+    });
+
+    /* ===== STAGE 3: BART ===== */
+    let bartRound = 1;
+    let bartPot = 0;
+    let bartPumpsThisRound = 0;
+    let bartThreshold = 6;
+    let bartLocked = false;
+
+    function setupBartRound() {
+      bartPot = 0;
+      bartPumpsThisRound = 0;
+      bartThreshold = Math.floor(Math.random() * 6) + 4; // 4..9
+      bartLocked = false;
+      document.getElementById('bartRound').textContent = `${toFaNum(bartRound)} از ۳`;
+      document.getElementById('bartPot').textContent = '۰';
+      document.getElementById('bartBank').textContent = toFaNum(state.bartScore);
+      const orb = document.getElementById('baubleOrb');
+      orb.style.transform = 'scale(1)';
+      orb.classList.remove('danger');
+      orb.textContent = '۰';
+      orb.style.opacity = '1';
+      document.getElementById('bartMsg').textContent = 'چقدر ریسک می‌کنی؟ پمپ کن یا ذخیره کن!';
+      document.getElementById('btnPump').disabled = false;
+      document.getElementById('btnBank').disabled = true;
+    }
+
+    function initStage3() {
+      bartRound = 1;
+      state.bartScore = 0;
+      state.bartBursts = 0;
+      state.bartTotalPumps = 0;
+      document.getElementById('bartControls').style.display = 'grid';
+      document.getElementById('fb3').classList.remove('show');
+      document.getElementById('next3').style.display = 'none';
+      setupBartRound();
+    }
+
+    function finishBartRound(msg) {
+      bartLocked = true;
+      document.getElementById('btnPump').disabled = true;
+      document.getElementById('btnBank').disabled = true;
+      document.getElementById('bartMsg').textContent = msg;
+      if (bartRound < 3) {
+        activeTimers.push(setTimeout(() => {
+          bartRound++;
+          setupBartRound();
+        }, 1250));
+      } else {
+        activeTimers.push(setTimeout(() => {
+          document.getElementById('bartControls').style.display = 'none';
+          const fb = document.getElementById('fb3');
+          let note = state.bartBursts >= 2
+            ? 'آدرنالین‌طلب واقعی! در آزمون ریسک BART، میل به پاداش لحظه‌ای روی احتیاطت غلبه کرد.'
+            : (state.bartTotalPumps <= 7
+              ? 'خیلی محتاط و حسابگر! ریسک‌گریزی (Loss Aversion) در تصمیم‌گیری‌ات کاملاً مشخص بود.'
+              : 'تعادل هوشمندانه‌ای بین ریسک و احتیاط داشتی و به‌موقع امتیازها رو نقد کردی!');
+          fb.innerHTML = `<strong>جمع امتیاز بانکی:</strong> ${toFaNum(state.bartScore)} امتیاز (${toFaNum(state.bartBursts)} انفجار). ${note}`;
+          fb.classList.add('show');
+          document.getElementById('next3').style.display = 'inline-flex';
+          SFX.ok();
+        }, 1050));
+      }
+    }
+
+    document.getElementById('btnPump').addEventListener('click', () => {
+      if (bartLocked) return;
+      bartPumpsThisRound++;
+      state.bartTotalPumps++;
+      if (bartPumpsThisRound >= bartThreshold) {
+        state.bartBursts++;
+        SFX.boom();
+        const orb = document.getElementById('baubleOrb');
+        orb.style.transform = 'scale(1.65)';
+        orb.style.opacity = '0.25';
+        orb.textContent = '💥';
+        document.getElementById('bartPot').textContent = '۰';
+        finishBartRound('بوم!! گوی اناری ترکید و امتیاز این دست پرید!');
+      } else {
+        bartPot += 15;
+        SFX.pump(bartPumpsThisRound);
+        document.getElementById('bartPot').textContent = toFaNum(bartPot);
+        document.getElementById('btnBank').disabled = false;
+        const orb = document.getElementById('baubleOrb');
+        const sc = 1 + bartPumpsThisRound * 0.11;
+        orb.style.transform = `scale(${sc.toFixed(2)})`;
+        orb.textContent = '+' + toFaNum(bartPot);
+        if (bartPumpsThisRound >= 4) orb.classList.add('danger');
+        document.getElementById('bartMsg').textContent = bartPumpsThisRound >= 4
+          ? 'صداش درومد! خیلی باد شده، مراقب باش...'
+          : 'عالی! ادامه می‌دی یا نقدش می‌کنی؟';
+      }
+    });
+
+    document.getElementById('btnBank').addEventListener('click', () => {
+      if (bartLocked || bartPot === 0) return;
+      state.bartScore += bartPot;
+      document.getElementById('bartBank').textContent = toFaNum(state.bartScore);
+      SFX.ok();
+      finishBartRound(`هوشمندانه! ${toFaNum(bartPot)} امتیاز با موفقیت ذخیره شد.`);
+    });
+
+    document.getElementById('next3').addEventListener('click', () => {
+      SFX.click();
+      initStage4();
+      goScreen('screen4', 4);
+    });
+
+    /* ===== STAGE 4: DRM FALSE MEMORY ===== */
+    const DRM_STUDY = ['انار', 'هندوانه', 'حافظ', 'آجیل', 'برف', 'زمستان', 'دورهمی', 'کرسی', 'شمع', 'طولانی'];
+    const DRM_OPTIONS = [
+      { word: 'انار', real: true, lure: false },
+      { word: 'یلدا', real: false, lure: true },
+      { word: 'کرسی', real: true, lure: false },
+      { word: 'کریسمس', real: false, lure: true },
+      { word: 'حافظ', real: true, lure: false },
+      { word: 'چای', real: false, lure: false },
+      { word: 'شمع', real: true, lure: false },
+      { word: 'سرما', real: false, lure: false }
+    ];
+    let drmSelected = new Set();
+
+    function initStage4() {
+      drmSelected = new Set();
+      state.drmFalseLures = [];
+      state.drmCorrectHits = 0;
+      document.getElementById('drmDesc').textContent = '۱۰ کلمه یکی‌یکی سریع نمایش داده می‌شن. خوب بهشون دقت کن تا بعدش بگی کدوم‌ها توی لیست بودن!';
+      document.getElementById('drmFlashBox').style.display = 'flex';
+      document.getElementById('drmFlashBox').innerHTML = '<button class="btn btn-gold" id="btnStartDrm">نمایش ۱۰ کلمه</button>';
+      document.getElementById('drmQuizWrap').style.display = 'none';
+      document.getElementById('fb4').classList.remove('show');
+      document.getElementById('next4').style.display = 'none';
+      document.getElementById('btnStartDrm').addEventListener('click', startDrmFlash);
+    }
+
+    function startDrmFlash() {
+      SFX.click();
+      let idx = 0;
+      const box = document.getElementById('drmFlashBox');
+      function showNext() {
+        if (idx < DRM_STUDY.length) {
+          box.innerHTML = `<div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:6px;">کلمه ${toFaNum(idx + 1)} از ۱۰</div><div class="drm-word">${DRM_STUDY[idx]}</div>`;
+          playTone(440 + idx * 24, 0.06, 'sine', 0.04);
+          idx++;
+          activeTimers.push(setTimeout(showNext, 820));
+        } else {
+          box.style.display = 'none';
+          document.getElementById('drmDesc').textContent = 'حالا هر کلمه‌ای که مطمئنی دقیقاً توی لیستِ الان بود رو انتخاب کن:';
+          const grid = document.getElementById('drmGrid');
+          grid.innerHTML = '';
+          DRM_OPTIONS.forEach(item => {
+            const b = document.createElement('button');
+            b.className = 'word-chip';
+            b.textContent = item.word;
+            b.addEventListener('click', () => {
+              SFX.click();
+              if (drmSelected.has(item.word)) {
+                drmSelected.delete(item.word);
+                b.classList.remove('selected');
+              } else {
+                drmSelected.add(item.word);
+                b.classList.add('selected');
+              }
+            });
+            grid.appendChild(b);
+          });
+          document.getElementById('drmQuizWrap').style.display = 'block';
+        }
+      }
+      showNext();
+    }
+
+    document.getElementById('btnSubmitDrm').addEventListener('click', () => {
+      document.getElementById('drmQuizWrap').style.display = 'none';
+      state.drmFalseLures = DRM_OPTIONS.filter(o => o.lure && drmSelected.has(o.word)).map(o => o.word);
+      state.drmCorrectHits = DRM_OPTIONS.filter(o => o.real && drmSelected.has(o.word)).length;
+
+      const fb = document.getElementById('fb4');
+      if (state.drmFalseLures.length > 0) {
+        SFX.err();
+        fb.innerHTML = `<strong>مچت رو گرفتیم!</strong> کلمه‌ی «${state.drmFalseLures.join(' و ')}» اصلاً توی لیست نبود! مغزت چون بقیه کلمات مرتبط رو دید، خودش این خاطره کاذب (اثر DRM) رو برات ساخت.`;
+      } else {
+        SFX.ok();
+        fb.innerHTML = `<strong>حافظه پولادین!</strong> تو دامِ کلمه‌های تله‌ی «یلدا» و «کریسمس» نیفتادی و ${toFaNum(state.drmCorrectHits)} از ۴ کلمه درست رو تشخیص دادی.`;
+      }
+      fb.classList.add('show');
+      document.getElementById('next4').style.display = 'inline-flex';
+    });
+
+    document.getElementById('next4').addEventListener('click', () => {
+      SFX.click();
+      initStage5();
+      goScreen('screen5', 5);
+    });
+
+    /* ===== STAGE 5: EBBINGHAUS + ASCH ===== */
+    function initStage5() {
+      state.ebbinghausAns = '';
+      document.getElementById('laserCaliper').setAttribute('opacity', '0');
+      document.getElementById('ebbinghausBtns').style.display = 'grid';
+      document.getElementById('fb5').classList.remove('show');
+      document.getElementById('btnShowResult').style.display = 'none';
+    }
+
+    document.querySelectorAll('#ebbinghausBtns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.ebbinghausAns = btn.dataset.ans;
+        document.getElementById('ebbinghausBtns').style.display = 'none';
+        document.getElementById('laserCaliper').setAttribute('opacity', '1');
+        const fb = document.getElementById('fb5');
+        if (state.ebbinghausAns === 'equal') {
+          SFX.ok();
+          fb.innerHTML = '<strong>آفرین!</strong> نه خطای دید ابینگهاوس فریبِت داد و نه آمارِ ساختگیِ ۹۲٪ (آزمایش همنوایی سالومون اَش)! هر دو گوی دقیقاً هم‌اندازه‌اند.';
+        } else if (state.ebbinghausAns === 'left') {
+          SFX.err();
+          fb.innerHTML = '<strong>دو تله هم‌زمان!</strong> هم خطای دید ابینگهاوس (دایره‌های ریزِ دور گوی چپ) و هم فشار جمع ۹۲٪ (آزمایش اَش) دست به دست هم دادند! خط‌کش لیزری رو ببین: دقیقاً هم‌اندازه‌اند.';
+        } else {
+          SFX.click();
+          fb.innerHTML = '<strong>جالبه!</strong> خلاف جهت فشار جمع ۹۲٪ رفتی، اما خط‌کش لیزری نشون می‌ده هر دو گویِ طلایی دقیقاً هم‌اندازه‌اند!';
+        }
+        fb.classList.add('show');
+        document.getElementById('btnShowResult').style.display = 'inline-flex';
+      });
+    });
+
+    /* ===== STAGE 6: DSM-YALDA DIAGNOSIS ENGINE ===== */
+    const DIAGNOSES = {
+      impulsive: {
+        code: 'DSM-Y 312.8',
+        title: 'اختلال تکانشگریِ اناری',
+        summary: 'دوپامینِ مغزت روی حالت توربو قفل کرده! قبل از اینکه ترمز منطق بگیره، دستت دکمه بعدی رو زده.',
+        symptoms: [
+          'در مهمانی همیشه با جمله «نترس بابا نمی‌ترکه!» گوی یا بادکنک رو به کشتن می‌دی.',
+          'پسته‌های دهن‌بسته رو تا با دندون نشکنی آروم نمی‌گیری.',
+          'اگه یه دکمه قرمز روش نوشته باشه «نزن»، دقیقاً همونو می‌زنی.'
+        ],
+        partyRole: 'مسئول قاچ‌زدن هندوانه با چشم بسته و شلوغ‌کردنِ جمع در ساعت ۱ بامداد',
+        rx: 'مصرف یک لیوان دمنوش آرام‌بخش قبل از هر تصمیم بزرگ، و شمردن تا ۳ قبل از پمپ کردنِ بعدی!'
+      },
+      timeblind: {
+        code: 'DSM-Y 307.4',
+        title: 'سندرم مزمنِ «۵ دقیقه دیگه می‌رسم!»',
+        summary: 'ساعت بیولوژیک مغزت با منطقه زمانیِ کهکشان آندرومدا تنظیم شده؛ ۵ ثانیه برای تو یا ۲ ثانیه‌ست یا یک ربع!',
+        symptoms: [
+          'ساعت ۸ می‌گی «تو راهم»، ولی ساعت ۸:۴۰ تازه داری دنبال جورابت می‌گردی.',
+          'یه پیام کوتاه کافیه تا کلاً گذر زمان و هدفِ اصلی رو فراموش کنی.',
+          'توی شب یلدا متوجه نمی‌شی چطور از ساعت ۹ یهو شد ۲:۳۰ صبح.'
+        ],
+        partyRole: 'مهمانِ عزیزی که وقتی همه دارن کفشاشون رو می‌پوشن، تازه با ظرف شیرینی وارد می‌شه',
+        rx: 'تنظیم ۳ آلارم متوالی با فاصله ۲ دقیقه‌ای و دوری از موبایل هنگام شمردنِ ثانیه‌ها.'
+      },
+      falsemem: {
+        code: 'DSM-Y 294.9',
+        title: 'اختلال خاطره‌سازیِ یلدایی (DRM)',
+        summary: 'حافظه‌ات شبیه فیلم‌نامه‌نویس هالیووده؛ جاهای خالی رو خودش با جزئیاتِ کاملاً واقعی‌نما پُر می‌کنه!',
+        symptoms: [
+          'قسم می‌خوری کلمه «یلدا» یا «کریسمس» رو با چشم خودت دیدی، در حالی که اصلاً نبود!',
+          'خاطره‌هایی که بقیه تعریف می‌کنن رو طوری بازگو می‌کنی انگار خودت وسط صحنه بودی.',
+          'سرِ اینکه «پارسال کی ظرف‌ها رو شُست» همیشه روایتِ اختصاصی خودت رو داری.'
+        ],
+        partyRole: 'راوی افسانه‌ای خاطراتِ خانوادگی (با ۳۰ درصد افزودنیِ تخیلیِ شیرین)',
+        rx: 'یادداشت کردنِ قرارها روی کاغذ و تردیدِ علمی به جمله «مطمئنم دقیقاً همینو گفتی!»'
+      },
+      asch: {
+        code: 'DSM-Y 301.6',
+        title: 'سندرم همنوایی با ۹۲٪ جمع',
+        summary: 'چشم‌هات و قشر اجتماعی مغزت حسابی با جوِ جمع هماهنگ می‌شن؛ کافیه چند نفر یه چیزی بگن تا قانع شی!',
+        symptoms: [
+          'تو کلاس حتی اگه جواب درست رو بدونی، اگه بقیه دست نبرن بالا، تو هم دستت رو میاری پایین.',
+          'جمله «همه دارن می‌گیرن» قوی‌ترین دکمه خریدِ مغزته.',
+          'در مهمانی هر وقت همه می‌گن «هندونه شیرینه»، لبخند می‌زنی و تایید می‌کنی!'
+        ],
+        partyRole: 'دیپلماتِ صلح‌طلبِ دورهمی که هوای همه رو داره و جو رو گرم نگه می‌داره',
+        rx: 'روزی یک بار پرسیدنِ این سؤال از خودت: «واقعاً نظرِ خودمه یا ۹۲٪ گفتن؟»'
+      },
+      stroop: {
+        code: 'DSM-Y 314.0',
+        title: 'سندرم اتصالیِ رنگ و کلمه',
+        summary: 'سرعتِ خوندنِ مغزت از سرعتِ ترمز گرفتنِ دستت بیشتره؛ برای همین وسط تله استروپ جرقه‌های خلاقانه می‌زنی!',
+        symptoms: [
+          'وقتی قراره بگی «قرمز»، زبونت ناخودآگاه می‌گه «سبز» و خودت هم خنده‌ات می‌گیره.',
+          'وقتی هم‌زمان چای می‌ریزی و حرف می‌زنی، ممکنه قند رو بندازی تو قوری.',
+          'توی بازی‌های سرعتیِ دورهمی بیشترین هیجان و خنده رو تولید می‌کنی.'
+        ],
+        partyRole: 'ستاره‌ی بازی‌های گروهی و پانتومیم که با سوتی‌های بامزه کل جمع رو می‌خندونه',
+        rx: 'یک نفس عمیق ۴ ثانیه‌ای و انجام یک کار در هر لحظه (حداقل موقع شکستنِ پسته!).'
+      },
+      boss: {
+        code: 'DSM-Y 000.Ψ',
+        title: 'جهش‌یافته‌ی مقاوم در برابر خطای شناختی!',
+        summary: 'تبریک! مغزت مثل یک اسکنرِ بالینیِ دقیق عمل کرد؛ نه استروپ، نه فشار جمع و نه خاطره کاذب حریفت نشدند.',
+        symptoms: [
+          'تست‌های روانشناسی زردِ اینستاگرام با دیدنِ تو خودشون بسته می‌شن.',
+          'وسط مهمانی دقیقاً می‌فهمی کی داره بلوف می‌زنه و کی واقعاً خوابش میاد.',
+          'حتی خطای دید هم برای گول زدنِ تو باید کلی اضافه‌کاری کنه!'
+        ],
+        partyRole: 'مشاورِ امین و داورِ بی‌طرفِ بازی‌های شب یلدا (و البته مچ‌گیرِ رسمیِ جمع)',
+        rx: 'امشب برای چند ساعت هم که شده، حالت «تحلیل‌گرِ علمی» رو خاموش کن و فقط از آجیل و جمع لذت ببر!'
+      }
+    };
+
+    const EXTRA_ROASTS = [
+      'دکتر یلدا می‌گه: فال حافظِ امشبت اومد «مزرع سبز فلک دیدم و داس مه نو» — ولی یادت باشه اثر بارنوم نذاره فکر کنی دقیقاً راجع به معدلِ این ترمته!',
+      'گزارش EEG: مغز شما هنگام دیدنِ ظرفِ آجیل، ۳۰٪ سریع‌تر از موقع دیدنِ جزوه امتحان پردازش می‌کنه.',
+      'یافته علمی کلینیک: درصدِ احتمال اینکه امشب بگی «دیگه انار نمی‌خورم» و ۵ دقیقه بعد دوباره بخوری: ۹۷.۴٪.',
+      'تیکه بالینی: اگه همین تمرکزی که روی تست استروپ گذاشتی رو شب امتحان می‌ذاشتی، الان فروید بهت پیام تبریک می‌داد!',
+      'یادآوری دوستانه دکتر یلدا: بیدار موندن تا ۳ صبح برای «طولانی‌ترین شب سال» با بیدار موندنِ هر شبِ دانشجویی فرق زیادی نداره!',
+      'فال سایبر-حافظ: «در این شب سیاهم گم گشت راه مقصود...» — نگران نباش، مقصود همون سینی چای تازه‌دمه!'
+    ];
+    let roastIdx = 0;
+
+    function computeDiagnosis() {
+      const stroopBad = state.stroopWrong >= 3 || state.stroopCorrect < 5;
+      const timeBad = Math.abs(state.clockError) > 0.85;
+      const riskHigh = state.bartBursts >= 2;
+      const falseMem = state.drmFalseLures.length > 0;
+      const conformed = state.ebbinghausAns === 'left';
+
+      if (!stroopBad && !timeBad && !riskHigh && !falseMem && !conformed) return DIAGNOSES.boss;
+      if (falseMem) return DIAGNOSES.falsemem;
+      if (riskHigh) return DIAGNOSES.impulsive;
+      if (conformed && Math.abs(state.clockError) <= 1.2) return DIAGNOSES.asch;
+      if (timeBad) return DIAGNOSES.timeblind;
+      if (stroopBad) return DIAGNOSES.stroop;
+      return conformed ? DIAGNOSES.asch : DIAGNOSES.boss;
+    }
+
+    function renderResult() {
+      const diag = computeDiagnosis();
+      state.diagnosis = diag;
+
+      document.getElementById('resCode').textContent = diag.code;
+      document.getElementById('resTitle').textContent = diag.title;
+      document.getElementById('resSummary').textContent = diag.summary;
+      document.getElementById('resPartyRole').textContent = diag.partyRole;
+      document.getElementById('resRx').textContent = diag.rx;
+
+      const ul = document.getElementById('resSymptoms');
+      ul.innerHTML = diag.symptoms.map(s => `<li>${s}</li>`).join('');
+
+      document.getElementById('roastBox').classList.remove('show');
+
+      const metrics = [
+        {
+          title: '۱. تله استروپ (توجه و مهار)',
+          val: `${toFaNum(state.stroopCorrect)} درست / ${toFaNum(state.stroopWrong)} خطا`,
+          note: state.stroopWrong >= 3 ? 'خواندن خودکار کلمه چند بار روی انتخاب رنگ غلبه کرد.' : 'کنترل شناختی و تمرکز قابل قبولی نشان دادی.'
+        },
+        {
+          title: '۲. ساعت بیولوژیک (ادراک زمان)',
+          val: `${toFaNum(state.clockElapsed.toFixed(2))} ثانیه (خطا: ${toFaNum(Math.abs(state.clockError).toFixed(2))})`,
+          note: Math.abs(state.clockError) <= 0.45 ? 'دقت زمانی بسیار بالا در برابر حواس‌پرتی.' : 'حواس‌پرتی‌های محیطی روی تخمین زمان درونی اثر گذاشتند.'
+        },
+        {
+          title: '۳. قمار گوی اناری (ریسک‌پذیری BART)',
+          val: `${toFaNum(state.bartScore)} امتیاز (${toFaNum(state.bartBursts)} انفجار)`,
+          note: state.bartBursts >= 2 ? 'گرایش بالا به پاداش لحظه‌ای و ریسک‌پذیری.' : 'تصمیم‌گیری متعادل یا محتاطانه در شرایط عدم قطعیت.'
+        },
+        {
+          title: '۴. دستبرد به حافظه (حافظه کاذب DRM)',
+          val: state.drmFalseLures.length ? `تله: ${state.drmFalseLures.join('، ')}` : 'بدون حافظه کاذب!',
+          note: state.drmFalseLures.length ? 'شبکه تداعی معانی مغز کلمه مرتبطِ غایب را بازسازی کرد.' : 'مقاومت عالی در برابر بازسازی نادرست خاطره.'
+        },
+        {
+          title: '۵. خطای دید ابینگهاوس + فشار جمع اَش',
+          val: state.ebbinghausAns === 'equal' ? 'تشخیص دقیق (برابر)' : (state.ebbinghausAns === 'left' ? 'همسو با خطای دید و جمع' : 'خلاف جمع'),
+          note: state.ebbinghausAns === 'equal' ? 'مستقل از بافت بصری و فشار اکثریت قضاوت کردی.' : 'بافت اطراف و یا آمارِ اکثریت روی قضاوت ادراکی اثر گذاشت.'
+        }
+      ];
+
+      document.getElementById('metricsGrid').innerHTML = metrics.map(m => `
+        <div class="metric-row">
+          <div class="metric-head"><span>${m.title}</span><span style="color:#6ee7b7;">${m.val}</span></div>
+          <div class="metric-note">${m.note}</div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('btnShowResult').addEventListener('click', () => {
+      renderResult();
+      goScreen('screenResult', 0);
+      SFX.win();
+    });
+
+    document.getElementById('btnExtraRoast').addEventListener('click', () => {
+      SFX.click();
+      const rb = document.getElementById('roastBox');
+      rb.textContent = EXTRA_ROASTS[roastIdx % EXTRA_ROASTS.length];
+      roastIdx++;
+      rb.classList.add('show');
+    });
+
+    /* ===== COPY TEXT ===== */
+    document.getElementById('btnCopyText').addEventListener('click', () => {
+      const d = state.diagnosis;
+      if (!d) return;
+      const txt =
+`🍉❄️ نتیجه من در بازی «سندرمِ بلندترین شب»
+📋 تشخیص DSM-Yalda: ${d.title} (${d.code})
+🎭 نقش من در مهمونی امشب: ${d.partyRole}
+💊 نسخه کلینیک: ${d.rx}
+
+🧠 تو هم مغزت رو محک بزن!
+Ψ انجمن علمی روان‌شناسی دانشگاه سلمان فارسی کازرون`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('متن نتیجه کپی شد! آماده برای استوری و کانال ✨')).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    });
+
+    function fallbackCopy(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('متن نتیجه کپی شد! ✨'); }
+      catch (e) { showToast('لطفاً متن را دستی کپی کنید.'); }
+      document.body.removeChild(ta);
+    }
+
+    /* ===== EXPORT STORY PNG (1080x1350, 100% OFFLINE CANVAS) ===== */
+    function wrapRtlText(ctx, text, x, y, maxW, lineH) {
+      const words = text.split(' ');
+      let line = '';
+      let curY = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? line + ' ' + words[i] : words[i];
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line, x, curY);
+          line = words[i];
+          curY += lineH;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, curY);
+      return curY + lineH;
+    }
+
+    document.getElementById('btnDownloadPng').addEventListener('click', () => {
+      const d = state.diagnosis;
+      if (!d) return;
+      SFX.click();
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1350;
+      const g = c.getContext('2d');
+
+      // Background gradient
+      const bg = g.createLinearGradient(0, 0, 1080, 1350);
+      bg.addColorStop(0, '#0a291f');
+      bg.addColorStop(0.55, '#051711');
+      bg.addColorStop(1, '#1c0910');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, 1080, 1350);
+
+      // Decorative snowflakes & stars
+      for (let i = 0; i < 65; i++) {
+        g.beginPath();
+        g.arc(Math.random() * 1080, Math.random() * 1350, Math.random() * 3 + 1, 0, Math.PI * 2);
+        g.fillStyle = i % 3 === 0 ? 'rgba(244,201,122,0.5)' : 'rgba(255,255,255,0.28)';
+        g.fill();
+      }
+
+      // Outer gold border
+      g.strokeStyle = 'rgba(244, 201, 122, 0.55)';
+      g.lineWidth = 4;
+      g.strokeRect(42, 42, 996, 1266);
+
+      g.direction = 'rtl';
+      g.textAlign = 'center';
+      const fontBase = getComputedStyle(document.body).fontFamily;
+
+      // Association Header
+      g.fillStyle = '#fde7b8';
+      g.font = `700 30px ${fontBase}`;
+      g.fillText('Ψ انجمن علمی روان‌شناسی دانشگاه سلمان فارسی کازرون', 540, 125);
+
+      g.fillStyle = '#6ee7b7';
+      g.font = `700 26px ${fontBase}`;
+      g.fillText('پرونده بالینی طنزِ «سندرم بلندترین شب» — یلدا ۱۴۰۵', 540, 180);
+
+      // Divider
+      g.strokeStyle = 'rgba(244,201,122,0.35)';
+      g.lineWidth = 2;
+      g.beginPath(); g.moveTo(140, 215); g.lineTo(940, 215); g.stroke();
+
+      // Code badge
+      g.fillStyle = 'rgba(200, 30, 63, 0.35)';
+      g.fillRect(360, 250, 360, 56);
+      g.strokeStyle = '#f4c97a';
+      g.strokeRect(360, 250, 360, 56);
+      g.fillStyle = '#fde68a';
+      g.font = `800 28px monospace`;
+      g.fillText(d.code, 540, 288);
+
+      // Diagnosis Title
+      g.fillStyle = '#f4c97a';
+      g.font = `900 50px ${fontBase}`;
+      let nextY = wrapRtlText(g, d.title, 540, 380, 900, 68);
+
+      // Summary
+      g.fillStyle = '#f1efe8';
+      g.font = `500 30px ${fontBase}`;
+      nextY = wrapRtlText(g, d.summary, 540, nextY + 20, 880, 48);
+
+      // Party Role box
+      const boxY = Math.max(nextY + 30, 610);
+      g.fillStyle = 'rgba(10, 40, 30, 0.85)';
+      g.fillRect(90, boxY, 900, 195);
+      g.strokeStyle = 'rgba(244,201,122,0.4)';
+      g.strokeRect(90, boxY, 900, 195);
+      g.fillStyle = '#f4c97a';
+      g.font = `800 30px ${fontBase}`;
+      g.fillText('نقش واقعی من در مهمانی امشب:', 540, boxY + 55);
+      g.fillStyle = '#ffffff';
+      g.font = `600 30px ${fontBase}`;
+      wrapRtlText(g, d.partyRole, 540, boxY + 115, 820, 44);
+
+      // Prescription box
+      const rxY = boxY + 230;
+      g.fillStyle = 'rgba(120, 18, 40, 0.38)';
+      g.fillRect(90, rxY, 900, 210);
+      g.strokeStyle = 'rgba(251, 113, 133, 0.5)';
+      g.strokeRect(90, rxY, 900, 210);
+      g.fillStyle = '#fde68a';
+      g.font = `800 30px ${fontBase}`;
+      g.fillText('نسخه تجویزی کلینیک (Rx #1405):', 540, rxY + 55);
+      g.fillStyle = '#fff5e4';
+      g.font = `500 28px ${fontBase}`;
+      wrapRtlText(g, d.rx, 540, rxY + 115, 820, 44);
+
+      // Footer
+      g.fillStyle = '#6ee7b7';
+      g.font = `700 28px ${fontBase}`;
+      g.fillText('🍉 یلداتون مبارک و دلتون روشن ❄️', 540, 1220);
+      g.fillStyle = '#b6c8bf';
+      g.font = `500 24px ${fontBase}`;
+      g.fillText('آزمایشگاه شناختی شب یلدا | دانشگاه سلمان فارسی کازرون', 540, 1270);
+
+      const link = document.createElement('a');
+      link.download = 'DSM-Yalda-Card.png';
+      link.href = c.toDataURL('image/png');
+      link.click();
+      showToast('کارت تشخیص با موفقیت ذخیره شد! 📸');
+    });
+
+    /* ===== RESTART ===== */
+    document.getElementById('btnRestart').addEventListener('click', () => {
+      SFX.click();
+      goScreen('screenWelcome', 0);
+    });
+  })();
+  </script>
+</body>
+</html>
